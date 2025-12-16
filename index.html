@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>儿童识字海报生成器</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎨 儿童识字海报生成器</h1>
+            <p>为5-9岁儿童创建精美的识字学习海报</p>
+        </header>
+
+        <!-- API Key 设置区域 -->
+        <section id="apiKeySection" class="api-key-section">
+            <h2>🔑 API 设置</h2>
+            <div class="api-key-content">
+                <p>使用本工具需要 Nano Banana Pro 的 API Key</p>
+                <div class="api-key-input-group">
+                    <input type="password" id="apiKeyInput" placeholder="请输入您的 API Key" />
+                    <button id="saveApiKey" class="save-key-btn">保存</button>
+                </div>
+                <div class="api-key-help">
+                    <details>
+                        <summary>如何获取 API Key？</summary>
+                        <ol>
+                            <li>访问 <a href="https://kie.ai/api-key" target="_blank">KIE AI API Key 管理页面</a></li>
+                            <li>注册并登录账户</li>
+                            <li>创建新的 API Key</li>
+                            <li>复制 API Key 并粘贴到上方输入框</li>
+                        </ol>
+                        <p><strong>注意：</strong>您的 API Key 将安全地保存在浏览器本地，不会上传到任何服务器。</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- 主内容区域 -->
+        <div id="mainContent" style="display: none;">
+
+        <main>
+            <section class="input-section">
+                <form id="posterForm">
+                    <div class="form-group">
+                        <label for="theme">主题/场景 *</label>
+                        <select id="theme" name="theme" required>
+                            <option value="">-- 请选择主题 --</option>
+                            <option value="超市">超市</option>
+                            <option value="医院">医院</option>
+                            <option value="公园">公园</option>
+                            <option value="动物园">动物园</option>
+                            <option value="学校">学校</option>
+                            <option value="图书馆">图书馆</option>
+                            <option value="火车站">火车站</option>
+                            <option value="机场">机场</option>
+                            <option value="邮局">邮局</option>
+                            <option value="消防局">消防局</option>
+                            <option value="菜市场">菜市场</option>
+                            <option value="玩具店">玩具店</option>
+                            <option value="水果店">水果店</option>
+                            <option value="面包店">面包店</option>
+                            <option value="警察局">警察局</option>
+                        </select>
+                        <input type="text" id="customTheme" placeholder="或输入自定义主题" />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="title">海报标题 *</label>
+                        <input type="text" id="title" name="title" placeholder="例如：走进超市、快乐医院" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="aspectRatio">海报比例</label>
+                        <select id="aspectRatio" name="aspectRatio">
+                            <option value="3:4">竖版 A4 (3:4)</option>
+                            <option value="4:3">横版 (4:3)</option>
+                            <option value="1:1">正方形 (1:1)</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="generate-btn">
+                        <span class="btn-text">生成海报</span>
+                        <span class="loading" style="display: none;">生成中...</span>
+                    </button>
+                </form>
+            </section>
+
+            <section id="resultSection" class="result-section" style="display: none;">
+                <h2>生成的海报</h2>
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div class="progress-fill"></div>
+                    </div>
+                    <p class="progress-text">正在生成海报，请稍候...</p>
+                </div>
+                <div id="posterResult" class="poster-result"></div>
+            </section>
+
+            <section class="examples-section">
+                <h3>示例主题</h3>
+                <div class="example-cards">
+                    <div class="example-card" data-theme="超市" data-title="快乐购物">
+                        <h4>超市</h4>
+                        <p>学习购物相关词汇</p>
+                    </div>
+                    <div class="example-card" data-theme="医院" data-title="医院探秘">
+                        <h4>医院</h4>
+                        <p>了解医疗相关词汇</p>
+                    </div>
+                    <div class="example-card" data-theme="公园" data-title="公园游玩">
+                        <h4>公园</h4>
+                        <p>户外活动词汇学习</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        </div> <!-- 结束 mainContent -->
+
+        <footer>
+            <p>使用 Nano Banana Pro API 驱动</p>
+        </footer>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
